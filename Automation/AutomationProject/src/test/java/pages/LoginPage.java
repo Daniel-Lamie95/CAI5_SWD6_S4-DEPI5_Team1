@@ -9,15 +9,18 @@ public class LoginPage {
     By actualTitleofPage = By.cssSelector(".login_logo");
     String expectedTitle = "Swag Labs";
     // UserName field
-    By usernameField = By.xpath("//*[@id=\"user-name\"]");
+    By usernameField = By.cssSelector("#user-name");
     // Password field
-    By passwordField = By.xpath("//*[@id=\"password\"]");
+    By passwordField = By.cssSelector("#password");
     // Login button
-    By loginButton = By.cssSelector("input[class = \"submit-button btn_action\"]");
+    By loginButton = By.cssSelector("#login-button");
 
     //Error message
-    By ActualerrorMessage = By.cssSelector(".error-message-container");
-    String ExpectederrorMessage = "Epic sadface: Username and password do not match any user in this service";
+    By actualerrorMessage = By.cssSelector(".error-message-container");
+    String expectederrorMessage = "Epic sadface: Username and password do not match any user in this service";
+
+    //Locked-out user error message
+    String lockedUserErrorMessage = "Epic sadface: Sorry, this user has been locked out.";
 
 
     public LoginPage(WebDriver driver) {
@@ -48,7 +51,7 @@ public class LoginPage {
         driver.findElement(loginButton).click();
     }
 
-    public InventoryPage LoginBy(String username, String password) {
+    public InventoryPage loginBy(String username, String password) {
         enterUsername(username);
         enterPassword(password);
         clickLoginButton();
@@ -56,16 +59,24 @@ public class LoginPage {
     }
 
     public String getActualerrorMessage() {
-        return driver.findElement(ActualerrorMessage).getText();
+        return driver.findElement(actualerrorMessage).getText();
     }
 
     public String getExpectederrorMessage() {
-        return ExpectederrorMessage;
+        return expectederrorMessage;
+    }
+
+    public String getLockedUserErrorMessage() {
+        return lockedUserErrorMessage;
+    }
+
+    public boolean isLoggedIn() {
+        return driver.getCurrentUrl().contains("/inventory.html");
     }
 
 
     //For Convenience
-    public InventoryPage LoginByStandardUser() {
-        return LoginBy("standard_user", "secret_sauce");
+    public InventoryPage loginByStandardUser() {
+        return loginBy("standard_user", "secret_sauce");
     }
 }

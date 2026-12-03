@@ -9,9 +9,6 @@ public class SauceDemoMain {
         this.driver = driver;
     }
 
-    public LoginPage gotoLoginPage() {
-        return new LoginPage(driver);
-    }
 
 
 

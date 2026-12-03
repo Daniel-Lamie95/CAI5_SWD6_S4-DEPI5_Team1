@@ -5,6 +5,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.BeforeMethod;
+import pages.InventoryPage;
 import pages.LoginPage;
 import pages.SauceDemoMain;
 
@@ -12,6 +13,7 @@ public class BaseTest {
     protected WebDriver driver;
     protected SauceDemoMain sauceDemoMain;
     protected LoginPage loginPage;
+    protected InventoryPage inventoryPage;
 
     @BeforeClass
     public void setup(){
@@ -21,9 +23,9 @@ public class BaseTest {
     }
 
     @BeforeMethod
-    public LoginPage GoToLoginPage() {
+    public void goToLoginPage() {
         driver.get("https://www.saucedemo.com/");
-        return new LoginPage(driver);
+        loginPage = new LoginPage(driver);
     }
 
     @AfterClass
