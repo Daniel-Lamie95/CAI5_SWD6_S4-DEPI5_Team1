@@ -9,6 +9,10 @@ public class SauceDemoMain {
         this.driver = driver;
     }
 
+    public boolean isLoginPageDisplayed() {
+        return driver.getCurrentUrl().contains("https://www.saucedemo.com/");
+    }
+
 
 
 
