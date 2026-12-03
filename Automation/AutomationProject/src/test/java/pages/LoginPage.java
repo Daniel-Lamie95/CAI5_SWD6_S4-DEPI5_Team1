@@ -15,6 +15,10 @@ public class LoginPage {
     // Login button
     By loginButton = By.cssSelector("input[class = \"submit-button btn_action\"]");
 
+    //Error message
+    By ActualerrorMessage = By.cssSelector(".error-message-container");
+    String ExpectederrorMessage = "Epic sadface: Username and password do not match any user in this service";
+
 
     public LoginPage(WebDriver driver) {
         this.driver = driver;
@@ -42,5 +46,26 @@ public class LoginPage {
     // Login Methods
     public void clickLoginButton() {
         driver.findElement(loginButton).click();
+    }
+
+    public InventoryPage LoginBy(String username, String password) {
+        enterUsername(username);
+        enterPassword(password);
+        clickLoginButton();
+        return new InventoryPage(driver);
+    }
+
+    public String getActualerrorMessage() {
+        return driver.findElement(ActualerrorMessage).getText();
+    }
+
+    public String getExpectederrorMessage() {
+        return ExpectederrorMessage;
+    }
+
+
+    //For Convenience
+    public InventoryPage LoginByStandardUser() {
+        return LoginBy("standard_user", "secret_sauce");
     }
 }

@@ -21,14 +21,17 @@ public class BaseTest {
     }
 
     @BeforeMethod
-    public void GoToLoginPage(){
-        loginPage = sauceDemoMain.GotoLoginPage();
+    public LoginPage GoToLoginPage() {
+        driver.get("https://www.saucedemo.com/");
+        return new LoginPage(driver);
     }
 
     @AfterClass
     public void tearDown(){
         driver.quit();
     }
+
+
 
 
 
