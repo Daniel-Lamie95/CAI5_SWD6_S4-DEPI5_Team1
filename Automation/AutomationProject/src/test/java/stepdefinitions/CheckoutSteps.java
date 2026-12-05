@@ -35,6 +35,11 @@ public class CheckoutSteps {
         checkoutInfoPage.clickContinue();
     }
 
+    @And("finishes the order on the overview page")
+    public void userFinishesOrder() {
+        driver.findElement(By.id("finish")).click();
+    }
+
     @Then("the user should be redirected to the checkout step two page")
     public void userRedirectedToCheckoutStepTwo() {
         Assert.assertTrue(driver.getCurrentUrl().contains("/checkout-step-two.html"));
@@ -49,5 +54,12 @@ public class CheckoutSteps {
     @And("the user should remain on the checkout step one page")
     public void userRemainsOnCheckoutStepOne() {
         Assert.assertTrue(driver.getCurrentUrl().contains("/checkout-step-one.html"));
+    }
+
+    @Then("the user should see the order confirmation message {string}")
+    public void userSeesOrderConfirmation(String expectedMessage) {
+        Assert.assertTrue(driver.getCurrentUrl().contains("/checkout-complete.html"));
+        String actualMessage = driver.findElement(By.className("complete-header")).getText();
+        Assert.assertEquals(actualMessage, expectedMessage);
     }
 }
