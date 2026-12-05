@@ -1,0 +1,52 @@
+package pages;
+
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+
+public class CheckoutInfoPage {
+    private WebDriver driver;
+
+    private By firstNameField = By.cssSelector("#first-name");
+    private By lastNameField = By.cssSelector("#last-name");
+    private By postalCodeField = By.cssSelector("#postal-code");
+    private By continueButton = By.cssSelector("#continue");
+    private By errorMessage = By.cssSelector("[data-test=\"error\"]");
+
+    public CheckoutInfoPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
+    public void enterFirstName(String firstName) {
+        driver.findElement(firstNameField).clear();
+        driver.findElement(firstNameField).sendKeys(firstName);
+    }
+
+    public void enterLastName(String lastName) {
+        driver.findElement(lastNameField).clear();
+        driver.findElement(lastNameField).sendKeys(lastName);
+    }
+
+    public void enterPostalCode(String postalCode) {
+        driver.findElement(postalCodeField).clear();
+        driver.findElement(postalCodeField).sendKeys(postalCode);
+    }
+
+    public void fillShippingInfo(String firstName, String lastName, String postalCode) {
+        enterFirstName(firstName);
+        enterLastName(lastName);
+        enterPostalCode(postalCode);
+    }
+
+    public void clickContinue() {
+        driver.findElement(continueButton).click();
+    }
+
+    public boolean isErrorDisplayed() {
+        return !driver.findElements(errorMessage).isEmpty()
+                && driver.findElement(errorMessage).isDisplayed();
+    }
+
+    public String getErrorMessageText() {
+        return driver.findElement(errorMessage).getText();
+    }
+}
