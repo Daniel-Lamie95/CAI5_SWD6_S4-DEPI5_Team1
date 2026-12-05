@@ -9,6 +9,7 @@
             <!-- <class name="tests.InventoryTests"/> -->
             <!-- <class name="tests.CartTests"/> -->
             <!-- <class name="tests.CheckoutTests"/> -->
+            <class name="tests.CartSmokeTest"/>
         </classes>
     </test>
 
