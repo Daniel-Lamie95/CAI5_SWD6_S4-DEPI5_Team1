@@ -1,7 +1,9 @@
 package tests;
+
 import basetest.BaseTest;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import pages.CheckoutInfoPage;
 import pages.InventoryPage;
 
 public class EndToEndTests extends BaseTest {
@@ -19,7 +21,9 @@ public class EndToEndTests extends BaseTest {
 
 
         // Step 4 (Member 4): Fill shipping info & continue
-
+        CheckoutInfoPage checkoutInfoPage = new CheckoutInfoPage(driver);
+        checkoutInfoPage.fillShippingInfo("Gerges", "Nabil", "12345");
+        checkoutInfoPage.clickContinue();
 
         // Step 5 (Member 5): Finish order & verify confirmation
 
@@ -32,5 +36,10 @@ public class EndToEndTests extends BaseTest {
 
         // Step 2-4 (Members 2-4): Reach checkout step one & submit missing required info
         // Assert error message blocks order completion
+        CheckoutInfoPage checkoutInfoPage = new CheckoutInfoPage(driver);
+        checkoutInfoPage.fillShippingInfo("", "Nabil", "12345");
+        checkoutInfoPage.clickContinue();
+        Assert.assertTrue(checkoutInfoPage.isErrorDisplayed(),
+                "Expected error message when required shipping info is missing");
     }
 }
