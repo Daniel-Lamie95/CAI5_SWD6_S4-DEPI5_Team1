@@ -1,0 +1,12 @@
+[1mdiff --git a/Automation/AutomationProject/tests.xml b/Automation/AutomationProject/tests.xml[m
+[1mindex aebf753..899c9f0 100644[m
+[1m--- a/Automation/AutomationProject/tests.xml[m
+[1m+++ b/Automation/AutomationProject/tests.xml[m
+[36m@@ -9,6 +9,7 @@[m
+             <!-- <class name="tests.InventoryTests"/> -->[m
+             <!-- <class name="tests.CartTests"/> -->[m
+             <!-- <class name="tests.CheckoutTests"/> -->[m
+[32m+[m[32m            <class name="tests.CartSmokeTest"/>[m
+         </classes>[m
+     </test>[m
+ [m
