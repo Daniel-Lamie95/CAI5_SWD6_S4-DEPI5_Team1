@@ -5,7 +5,9 @@
     <test name="Classes Tests">
         <classes>
             <class name="tests.LoginPageTests"/>
+            <class name="tests.CartSmokeTest"/>
             <class name="tests.CheckoutFormTest"/>
+            <class name="tests.SessionSmokeTest"/>
             <!-- Teammates add their test classes here as they finish -->
             <!-- <class name="tests.InventoryTests"/> -->
             <!-- <class name="tests.CartTests"/> -->
@@ -14,7 +16,9 @@
     </test>
 
     <test name="End to End Tests">
-
+        <classes>
+            <class name="tests.EndToEndTests"/>
+        </classes>
     </test>
 
 </suite>
