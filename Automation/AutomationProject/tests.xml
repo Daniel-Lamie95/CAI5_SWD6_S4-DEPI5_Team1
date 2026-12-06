@@ -14,7 +14,7 @@
 
     <test name="End to End Tests">
         <classes>
-            <class name="runners.TestRunner"/>
+            <class name="tests.EndToEndTests"/>
         </classes>
     </test>
 
