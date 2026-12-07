@@ -23,10 +23,10 @@ public class LoginStepDef {
         Assert.assertTrue(sauceDemoMain.isLoginPageDisplayed());
     }
 
-    @When("User enter username: standard_user and password: secret_sauce")
-    public void userEntersValidCredentials() {
-        loginPage.enterUsername("standard_user");
-        loginPage.enterPassword("secret_sauce");
+    @When("User enter username {string} and password {string}")
+    public void userEntersValidCredentials(String username, String password) {
+        loginPage.enterUsername(username);
+        loginPage.enterPassword(password);
     }
 
     @And("User click on login button")
@@ -39,20 +39,11 @@ public class LoginStepDef {
         Assert.assertTrue(inventoryPage.isInventoryPageDisplayed());
     }
 
+    @Then("An error message {string} should be displayed")
+    public void anErrorMessageShouldBeDisplayed(String expectedErrorMessage) {
+        String actualErrorMessage = loginPage.getActualerrorMessage();
+        Assert.assertEquals(actualErrorMessage, expectedErrorMessage);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    }
 }
