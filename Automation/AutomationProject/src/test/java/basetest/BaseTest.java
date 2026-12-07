@@ -8,12 +8,18 @@ import org.testng.annotations.BeforeMethod;
 import pages.InventoryPage;
 import pages.LoginPage;
 import pages.SauceDemoMain;
+import pages.*;
+import tests.*;
 
 public class BaseTest {
     protected WebDriver driver;
     protected SauceDemoMain sauceDemoMain;
     protected LoginPage loginPage;
+    protected CartPage cartPage;
     protected InventoryPage inventoryPage;
+    protected CheckoutOverviewPage checkoutOverviewPage;
+    protected CheckoutInfoPage checkoutInfoPage;
+    protected CheckoutFormTest checkoutFormTest;
 
     @BeforeClass
     public void setup(){
