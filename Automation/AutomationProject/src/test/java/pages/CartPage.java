@@ -18,6 +18,7 @@ public class CartPage {
     By itemName = By.className("inventory_item_name");
     By itemPrice = By.className("inventory_item_price");
     By removeButton = By.id("remove-sauce-labs-backpack");
+    By checkoutButton = By.id("checkout");
 
     public CartPage(WebDriver driver) {
         this.driver = driver;
@@ -34,6 +35,16 @@ public class CartPage {
     }
     public void openCart() {
         waitForElement(cartIcon).click();
+    }
+    public CheckoutInfoPage clickCheckout() {
+        waitForElement(checkoutButton).click();
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.urlContains("/checkout-step-one.html"));
+        return new CheckoutInfoPage(driver);
+    }
+    public CheckoutInfoPage goToCheckoutStepOne() {
+        openCart();
+        return clickCheckout();
     }
     public boolean isCartPageDisplayed() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));

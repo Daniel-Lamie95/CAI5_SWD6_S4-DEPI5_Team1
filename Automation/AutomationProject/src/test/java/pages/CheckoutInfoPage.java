@@ -2,6 +2,10 @@ package pages;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 public class CheckoutInfoPage {
     private WebDriver driver;
@@ -39,6 +43,18 @@ public class CheckoutInfoPage {
 
     public void clickContinue() {
         driver.findElement(continueButton).click();
+    }
+
+    public CheckoutOverviewPage clickContinuetoOverview() {
+        driver.findElement(continueButton).click();
+
+        if (isErrorDisplayed()) {
+            return null;
+        }
+
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        wait.until(ExpectedConditions.urlContains("/checkout-step-two.html"));
+        return new CheckoutOverviewPage(driver);
     }
 
     public boolean isErrorDisplayed() {
