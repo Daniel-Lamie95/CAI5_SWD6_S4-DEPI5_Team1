@@ -2,16 +2,16 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="SauceDemo Automation Suite" verbose="1">
 
-    <test name="Classes Tests">
+    <test name="Classes Tests" thread-count="7" parallel="tests">
         <classes>
-            <class name="tests.LoginPageTests"/>
-            <class name="tests.CartSmokeTest"/>
-            <class name="tests.CheckoutFormTest"/>
-            <class name="tests.SessionSmokeTest"/>
-            <!-- Teammates add their test classes here as they finish -->
-            <!-- <class name="tests.InventoryTests"/> -->
-            <!-- <class name="tests.CartTests"/> -->
-            <!-- <class name="tests.CheckoutTests"/> -->
+            <class name="tests.CheckoutFormTest"></class>
+            <class name="tests.SessionSmokeTest"></class>
+            <class name="tests.CartSmokeTest"></class>
+            <class name="tests.CatalogSmokeTest"></class>
+            <class name="tests.CheckoutCompleteTest"></class>
+            <class name="tests.CheckoutOverviewTest"></class>
+            <class name="tests.EndToEndTests"></class>
+
         </classes>
     </test>
 

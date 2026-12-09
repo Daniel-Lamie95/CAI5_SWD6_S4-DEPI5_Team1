@@ -50,4 +50,8 @@ public class CatalogPage {
         List<WebElement> prices = driver.findElements(productPrices);
         return Double.parseDouble(prices.get(prices.size() - 1).getText().replace("$", ""));
     }
+
+    public boolean iscatalogPageDisplayed() {
+        return driver.getCurrentUrl().contains("/inventory.html");
+    }
 }

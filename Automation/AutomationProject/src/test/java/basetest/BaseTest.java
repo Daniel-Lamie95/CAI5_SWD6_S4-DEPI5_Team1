@@ -16,10 +16,12 @@ public class BaseTest {
     protected SauceDemoMain sauceDemoMain;
     protected LoginPage loginPage;
     protected CartPage cartPage;
-    protected InventoryPage inventoryPage;
+    protected CatalogPage catalogPage;
     protected CheckoutOverviewPage checkoutOverviewPage;
     protected CheckoutInfoPage checkoutInfoPage;
+    protected CheckoutCompletePage checkoutCompletePage;
     protected CheckoutFormTest checkoutFormTest;
+    protected InventoryPage inventoryPage;
 
     @BeforeClass
     public void setup(){
