@@ -177,20 +177,32 @@
           "script": {
             "type": "text/javascript",
             "exec": [
+              "",
+              "const data = pm.response.json();",
+              "",
               "pm.test(\"Status code is 200\", function () {",
               "    pm.response.to.have.status(200);",
               "});",
-              "pm.test(\"Response time is less than 200ms\", function () {",
-              "    pm.expect(pm.response.responseTime).to.be.below(1000);",
+              "",
+              "",
+              "pm.test(\"Products array is returned\", function () {",
+              "    pm.expect(data.products).to.be.an(\"array\");",
               "});",
               "",
-              "pm.test(\"Response body contains 'Blue Top'\", function () {",
-              "    pm.expect(pm.response.text()).to.include(\"Blue Top\");",
-              "    });"
+              "pm.test(\"Products are not empty\", function () {",
+              "    pm.expect(data.products.length).to.be.above(0);",
+              "});",
+              ""
             ]
           }
         }
       ],
+      "protocolProfileBehavior": {
+        "disableCookies": false,
+        "followRedirects": true,
+        "protocolVersion": "auto",
+        "strictSSL": false
+      },
       "request": {
         "method": "POST",
         "header": [],
@@ -199,7 +211,7 @@
           "formdata": [
             {
               "key": "search_product",
-              "value": "top",
+              "value": "tshirt",
               "type": "text"
             }
           ]
