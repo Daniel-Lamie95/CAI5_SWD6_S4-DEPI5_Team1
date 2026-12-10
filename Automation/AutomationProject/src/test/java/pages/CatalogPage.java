@@ -123,9 +123,13 @@ public class CatalogPage {
         waitForElement(productPrices);
         List<WebElement> elements = driver.findElements(productPrices);
         List<Double> prices = new ArrayList<>();
+
         for (WebElement el : elements) {
-            prices.add(Double.parseDouble(el.getText().replace("$", "").trim()));
+            prices.add(Double.parseDouble(
+                    el.getText().replace("$", "").trim()
+            ));
         }
+
         return prices;
     }
 
@@ -133,15 +137,22 @@ public class CatalogPage {
         waitForElement(productNames);
         List<WebElement> elements = driver.findElements(productNames);
         List<String> names = new ArrayList<>();
+
         for (WebElement el : elements) {
             names.add(el.getText().trim());
         }
+
         return names;
     }
 
     public String getProductPriceByName(String productName) {
-        By priceLocator = By.xpath("//div[@class='inventory_item'][.//div[@class='inventory_item_name' and normalize-space()='"
-                + productName + "']]//div[@class='inventory_item_price']");
+        By priceLocator = By.xpath(
+                "//div[contains(@class,'inventory_item_name') and normalize-space()='"
+                        + productName
+                        + "']/ancestor::div[contains(@class,'inventory_item')][1]"
+                        + "//div[contains(@class,'inventory_item_price')]"
+        );
+
         return waitForElement(priceLocator).getText().trim();
     }
 
@@ -157,41 +168,49 @@ public class CatalogPage {
 
     public boolean isPricesSortedLowToHigh() {
         List<Double> prices = getAllProductPrices();
+
         for (int i = 0; i < prices.size() - 1; i++) {
             if (prices.get(i) > prices.get(i + 1)) {
                 return false;
             }
         }
+
         return !prices.isEmpty();
     }
 
     public boolean isPricesSortedHighToLow() {
         List<Double> prices = getAllProductPrices();
+
         for (int i = 0; i < prices.size() - 1; i++) {
             if (prices.get(i) < prices.get(i + 1)) {
                 return false;
             }
         }
+
         return !prices.isEmpty();
     }
 
     public boolean isNamesSortedAtoZ() {
         List<String> names = getAllProductNames();
+
         for (int i = 0; i < names.size() - 1; i++) {
             if (names.get(i).compareToIgnoreCase(names.get(i + 1)) > 0) {
                 return false;
             }
         }
+
         return !names.isEmpty();
     }
 
     public boolean isNamesSortedZtoA() {
         List<String> names = getAllProductNames();
+
         for (int i = 0; i < names.size() - 1; i++) {
             if (names.get(i).compareToIgnoreCase(names.get(i + 1)) < 0) {
                 return false;
             }
         }
+
         return !names.isEmpty();
     }
 
@@ -201,7 +220,9 @@ public class CatalogPage {
 
     public boolean isProductDetailsPageDisplayed() {
         WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        return wait.until(ExpectedConditions.urlContains("/inventory-item.html"));
+        return wait.until(
+                ExpectedConditions.urlContains("/inventory-item.html")
+        );
     }
 
     public String getProductDetailsName() {
