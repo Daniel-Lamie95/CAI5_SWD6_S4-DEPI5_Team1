@@ -15,6 +15,7 @@ public class CheckoutInfoPage {
     private By postalCodeField = By.cssSelector("#postal-code");
     private By continueButton = By.cssSelector("#continue");
     private By errorMessage = By.cssSelector("[data-test=\"error\"]");
+    private String expectedErrorMessage = "Error: First Name is required";
 
 
     public CheckoutInfoPage(WebDriver driver) {
@@ -65,6 +66,10 @@ public class CheckoutInfoPage {
 
     public String getErrorMessageText() {
         return driver.findElement(errorMessage).getText();
+    }
+
+    public String getExpectedErrorMessage() {
+        return expectedErrorMessage;
     }
 
 }

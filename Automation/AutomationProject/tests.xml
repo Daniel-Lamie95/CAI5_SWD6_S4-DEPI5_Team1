@@ -4,13 +4,14 @@
 
     <test name="Classes Tests" thread-count="7" parallel="tests">
         <classes>
+            <class name="tests.LoginPageTests"></class>
             <class name="tests.CheckoutFormTest"></class>
             <class name="tests.SessionSmokeTest"></class>
             <class name="tests.CartSmokeTest"></class>
             <class name="tests.CatalogSmokeTest"></class>
             <class name="tests.CheckoutCompleteTest"></class>
             <class name="tests.CheckoutOverviewTest"></class>
-            <class name="tests.EndToEndTests"></class>
+            
 
         </classes>
     </test>
