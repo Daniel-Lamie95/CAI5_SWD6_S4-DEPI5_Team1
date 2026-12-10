@@ -2,15 +2,17 @@ package tests;
 
 import basetest.BaseTest;
 import org.testng.Assert;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 import pages.CheckoutInfoPage;
 import pages.InventoryPage;
 
 public class EndToEndTests extends BaseTest {
 
-    @Test
-    public void validEndToEndPurchaseFlow() {
-        // Step 1 (Member 1 - Done): Login
+
+    @Test(priority = 0)
+    public void validEndToEndFlow() {
         loginPage.loginByStandardUser();
 
         cartPage = new pages.CartPage(driver);
@@ -29,25 +31,26 @@ public class EndToEndTests extends BaseTest {
 
     }
 
-
-    /*
-    @Test
-    public void invalidEndToEndCheckoutBlockedFlow() {
-        // Step 1 (Member 1 - Done): Login
-        loginPage.loginByStandardUser();
+    @Test(priority = 1)
+    public void invalidEndToEndFlow(){
+        loginPage.loginBy("Daniel", "12345");
 
         cartPage = new pages.CartPage(driver);
         cartPage.addBackpackToCart();
 
         checkoutInfoPage = cartPage.goToCheckoutStepOne();
-        checkoutInfoPage.fillShippingInfo("", "", "");
+        checkoutInfoPage.fillShippingInfo("Daniel", "Adel", "12345");
 
-        String actualErrorMessage = checkoutInfoPage.getErrorMessageText();
-        String expectedErrorMessage = checkoutInfoPage.getExpectedErrorMessage();
-        Assert.assertEquals(actualErrorMessage, expectedErrorMessage);
+        checkoutOverviewPage = checkoutInfoPage.clickContinuetoOverview();
+
+        checkoutCompletePage = checkoutOverviewPage.clickFinishButton();
+
+        String completeText = checkoutCompletePage.getActualCompleteText();
+        String expectedCompleteText = checkoutCompletePage.getExpectedCompleteText();
+        Assert.assertEquals(completeText, expectedCompleteText);
+
+
     }
-    */
-
 
 
 }
